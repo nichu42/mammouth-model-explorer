@@ -1,55 +1,57 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="auto">
 <head>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14'>🦣</text></svg>">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mammouth Model Explorer</title>
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,800&display=swap" rel="stylesheet">
 <style>
   :root { --radius: 10px; --transition: 0.2s ease; }
 
   [data-theme="auto"] {
-    --bg: #f4f6fb; --surface: #ffffff; --surface2: #eef0f7;
-    --border: #d8dce8; --text: #1a1d2e; --text-dim: #6b7080;
-    --accent: #4f6ef7; --accent-hover: #3b58e0;
-    --row-hover: #f0f3fb; --sort-active: #d97706;
-    --shadow: 0 2px 12px rgba(0,0,0,0.08); --shadow-lg: 0 4px 24px rgba(0,0,0,0.12);
+    --bg: #F8F4EE; --surface: #FFFFFF; --surface2: #F2EBE1;
+    --border: #EDE3D4; --text: #311A17; --text-dim: #9F6C45;
+    --accent: #915B3D; --accent-hover: #754533;
+    --row-hover: #F2EBE1; --sort-active: #B88557;
+    --shadow: 0 2px 12px rgba(49,26,23,0.08); --shadow-lg: 0 4px 24px rgba(49,26,23,0.12);
     --copied-bg: #dcfce7; --copied-text: #166534;
     --error-bg: #fef2f2; --error-border: #fca5a5; --error-text: #991b1b;
   }
   @media (prefers-color-scheme: dark) {
     [data-theme="auto"] {
-      --bg: #0f1117; --surface: #1a1d27; --surface2: #14161f;
-      --border: #2a2d3a; --text: #e1e4ed; --text-dim: #8b8fa3;
-      --accent: #6c8aff; --accent-hover: #8ba3ff;
-      --row-hover: #1f2233; --sort-active: #fbbf24;
+      --bg: #0F0907; --surface: #1A0E0B; --surface2: #251510;
+      --border: #4a2520; --text: #F2EBE1; --text-dim: #B88557;
+      --accent: #C8A37C; --accent-hover: #DDC7AB;
+      --row-hover: #251510; --sort-active: #DDC7AB;
       --shadow: 0 2px 12px rgba(0,0,0,0.4); --shadow-lg: 0 4px 24px rgba(0,0,0,0.6);
       --copied-bg: #14532d; --copied-text: #86efac;
       --error-bg: #2d1515; --error-border: #7f1d1d; --error-text: #fca5a5;
     }
   }
   [data-theme="light"] {
-    --bg: #f4f6fb; --surface: #ffffff; --surface2: #eef0f7;
-    --border: #d8dce8; --text: #1a1d2e; --text-dim: #6b7080;
-    --accent: #4f6ef7; --accent-hover: #3b58e0;
-    --row-hover: #f0f3fb; --sort-active: #d97706;
-    --shadow: 0 2px 12px rgba(0,0,0,0.08);
+    --bg: #F8F4EE; --surface: #FFFFFF; --surface2: #F2EBE1;
+    --border: #EDE3D4; --text: #311A17; --text-dim: #9F6C45;
+    --accent: #915B3D; --accent-hover: #754533;
+    --row-hover: #F2EBE1; --sort-active: #B88557;
+    --shadow: 0 2px 12px rgba(49,26,23,0.08); --shadow-lg: 0 4px 24px rgba(49,26,23,0.12);
     --copied-bg: #dcfce7; --copied-text: #166534;
     --error-bg: #fef2f2; --error-border: #fca5a5; --error-text: #991b1b;
   }
   [data-theme="dark"] {
-    --bg: #0f1117; --surface: #1a1d27; --surface2: #14161f;
-    --border: #2a2d3a; --text: #e1e4ed; --text-dim: #8b8fa3;
-    --accent: #6c8aff; --accent-hover: #8ba3ff;
-    --row-hover: #1f2233; --sort-active: #fbbf24;
-    --shadow: 0 2px 12px rgba(0,0,0,0.4);
+    --bg: #0F0907; --surface: #1A0E0B; --surface2: #251510;
+    --border: #4a2520; --text: #F2EBE1; --text-dim: #B88557;
+    --accent: #C8A37C; --accent-hover: #DDC7AB;
+    --row-hover: #251510; --sort-active: #DDC7AB;
+    --shadow: 0 2px 12px rgba(0,0,0,0.4); --shadow-lg: 0 4px 24px rgba(0,0,0,0.6);
     --copied-bg: #14532d; --copied-text: #86efac;
     --error-bg: #2d1515; --error-border: #7f1d1d; --error-text: #fca5a5;
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
     background: var(--bg); color: var(--text);
     line-height: 1.5; min-height: 100vh;
     transition: background var(--transition), color var(--transition);
@@ -61,11 +63,23 @@
     gap: 1rem; margin-bottom: 1.75rem; flex-wrap: wrap;
   }
   .header-left { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
-  .header-logo { font-size: 1.9rem; line-height: 1; flex-shrink: 0; }
+  .header-logo { width: 42px; height: 42px; flex-shrink: 0; display: flex; align-items: center; }
+  .header-logo svg { width: 42px; height: 42px; }
+  .logo-light { display: block; }
+  .logo-dark  { display: none; }
+  [data-theme="dark"] .logo-light  { display: none; }
+  [data-theme="dark"] .logo-dark   { display: block; }
+  @media (prefers-color-scheme: dark) {
+    [data-theme="auto"] .logo-light { display: none; }
+    [data-theme="auto"] .logo-dark  { display: block; }
+  }
   .header-titles h1 {
-    font-size: 1.65rem; font-weight: 700;
-    background: linear-gradient(135deg, var(--accent), #a78bfa);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    font-size: 1.65rem; font-weight: 800;
+    color: #311A17;
+  }
+  [data-theme="dark"] .header-titles h1 { color: #F2EBE1; }
+  @media (prefers-color-scheme: dark) {
+    [data-theme="auto"] .header-titles h1 { color: #F2EBE1; }
   }
   .header-titles p { color: var(--text-dim); font-size: 0.85rem; margin-top: 0.15rem; }
   .header-titles p a { color: var(--accent); text-decoration: none; }
@@ -83,6 +97,12 @@
   .btn svg { width: 15px; height: 15px; flex-shrink: 0; }
   .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
   .btn-accent:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; }
+  [data-theme="dark"] .btn-accent { color: #311A17; }
+  [data-theme="dark"] .btn-accent:hover { color: #311A17; }
+  @media (prefers-color-scheme: dark) {
+    [data-theme="auto"] .btn-accent { color: #311A17; }
+    [data-theme="auto"] .btn-accent:hover { color: #311A17; }
+  }
 
   .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.75rem; }
   .card {
@@ -253,7 +273,10 @@
     margin-top: 2.5rem; padding: 1rem 1.25rem;
     background: var(--surface); border: 1px solid var(--border);
     border-radius: var(--radius); font-size: 0.78rem; color: var(--text-dim); line-height: 1.6;
+    display: flex; flex-direction: column; gap: 0.5rem;
   }
+  .disclaimer-row { display: flex; gap: 0.75rem; align-items: baseline; }
+  .disclaimer-label { flex-shrink: 0; width: 9rem; font-weight: 600; color: var(--text); }
   .disclaimer strong { color: var(--text); }
   .disclaimer a { color: var(--accent); text-decoration: none; }
   .disclaimer a:hover { text-decoration: underline; }
@@ -278,7 +301,10 @@
 
   <header>
     <div class="header-left">
-      <div class="header-logo">🦣</div>
+      <div class="header-logo">
+        <img class="logo-light" src="logo.svg" alt="Mammouth AI" width="42" height="42">
+        <img class="logo-dark" src="logo-dark.svg" alt="Mammouth AI" width="42" height="42">
+      </div>
       <div class="header-titles">
         <h1>Mammouth AI – Model Explorer</h1>
         <p>Live data from <a href="https://api.mammouth.ai/public/models" target="_blank" rel="noopener">api.mammouth.ai/public/models</a></p>
@@ -345,15 +371,22 @@
   </div>
 
   <div class="disclaimer">
-    <strong>⚠️ Disclaimer:</strong> This tool is an independent, unofficial project and is
-    <strong>not affiliated with, endorsed by, or connected to Mammouth AI</strong> in any way.
-    All data is fetched live from the public API at
-    <a href="https://api.mammouth.ai/public/models" target="_blank" rel="noopener">api.mammouth.ai/public/models</a>
-    and presented for informational purposes only. No liability is accepted for the accuracy,
-    completeness, or timeliness of the information shown. Always verify pricing and model details
-    directly with <a href="https://mammouth.ai" target="_blank" rel="noopener">Mammouth AI</a>
-    before making any decisions.
-    <a href="https://codeberg.org/nichu42/mammouth-model-explorer">Visit this project on Codeberg.</a>
+    <div class="disclaimer-row">
+      <span class="disclaimer-label">⚠️ Important</span>
+      <span>This is an independent, unofficial project. It is <strong>not affiliated with, endorsed by, or connected to Mammouth AI</strong> in any way.</span>
+    </div>
+    <div class="disclaimer-row">
+      <span class="disclaimer-label">📡 Data source</span>
+      <span>All data is fetched live from the public API at <a href="https://api.mammouth.ai/public/models" target="_blank" rel="noopener">api.mammouth.ai/public/models</a> and presented for informational purposes only. No liability is accepted for the accuracy, completeness, or timeliness of the information shown. Always verify pricing and model details directly with <a href="https://mammouth.ai" target="_blank" rel="noopener">Mammouth AI</a> before making any decisions.</span>
+    </div>
+    <div class="disclaimer-row">
+      <span class="disclaimer-label">🖼️ Logos</span>
+      <span>The Mammouth AI logos are used with kind permission from Mammouth AI.</span>
+    </div>
+    <div class="disclaimer-row">
+      <span class="disclaimer-label">💻 Source code</span>
+      <span><a href="https://codeberg.org/nichu42/mammouth-model-explorer" target="_blank" rel="noopener">Available on Codeberg</a> under the AGPL-3.0 license.</span>
+    </div>
   </div>
 
 </div>
