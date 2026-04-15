@@ -562,9 +562,9 @@ function buildSummary() {
   const cheapOut = byOutput[0] || null;
   const bigCtx   = byCtx[0]   || null;
 
-  const tiedIn  = cheapIn  ? byInput.filter(m  => m.input_cost  === cheapIn.input_cost)   : [];
-  const tiedOut = cheapOut ? byOutput.filter(m => m.output_cost === cheapOut.output_cost) : [];
-  const tiedCtx = bigCtx   ? byCtx.filter(m   => m.max_input   === bigCtx.max_input)     : [];
+  const tiedIn  = cheapIn  ? byInput.filter(m  => m.input_cost  === cheapIn.input_cost).sort((a,b) => a.id.localeCompare(b.id))   : [];
+  const tiedOut = cheapOut ? byOutput.filter(m => m.output_cost === cheapOut.output_cost).sort((a,b) => a.id.localeCompare(b.id)) : [];
+  const tiedCtx = bigCtx   ? byCtx.filter(m   => m.max_input   === bigCtx.max_input).sort((a,b) => a.id.localeCompare(b.id))     : [];
 
   const modelList = arr => arr.map(m => `<code>${m.id}</code>`).join(', ');
 
