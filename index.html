@@ -1,443 +1,1283 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-theme="auto">
-<head>
-<link rel="icon" href="logo.svg" type="image/svg+xml">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mammouth Model Explorer</title>
-<link rel="preconnect" href="https://fonts.bunny.net">
-<link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,800&display=swap" rel="stylesheet">
-<style>
-  :root { --radius: 10px; --transition: 0.2s ease; }
+    <head>
+        <link rel="icon" href="logo.svg" type="image/svg+xml" />
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Mammouth Model Explorer</title>
+        <link rel="preconnect" href="https://fonts.bunny.net" />
+        <link
+            href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,800&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            :root {
+                --radius: 10px;
+                --transition: 0.2s ease;
+            }
 
-  [data-theme="auto"] {
-    --bg: #F8F4EE; --surface: #FFFFFF; --surface2: #F2EBE1;
-    --border: #EDE3D4; --text: #311A17; --text-dim: #9F6C45;
-    --accent: #915B3D; --accent-hover: #754533;
-    --row-hover: #F2EBE1; --sort-active: #B88557;
-    --shadow: 0 2px 12px rgba(49,26,23,0.08); --shadow-lg: 0 4px 24px rgba(49,26,23,0.12);
-    --copied-bg: #dcfce7; --copied-text: #166534;
-    --error-bg: #fef2f2; --error-border: #fca5a5; --error-text: #991b1b;
-  }
-  @media (prefers-color-scheme: dark) {
-    [data-theme="auto"] {
-      --bg: #0F0907; --surface: #1A0E0B; --surface2: #251510;
-      --border: #4a2520; --text: #F2EBE1; --text-dim: #B88557;
-      --accent: #C8A37C; --accent-hover: #DDC7AB;
-      --row-hover: #251510; --sort-active: #DDC7AB;
-      --shadow: 0 2px 12px rgba(0,0,0,0.4); --shadow-lg: 0 4px 24px rgba(0,0,0,0.6);
-      --copied-bg: #14532d; --copied-text: #86efac;
-      --error-bg: #2d1515; --error-border: #7f1d1d; --error-text: #fca5a5;
-    }
-  }
-  [data-theme="light"] {
-    --bg: #F8F4EE; --surface: #FFFFFF; --surface2: #F2EBE1;
-    --border: #EDE3D4; --text: #311A17; --text-dim: #9F6C45;
-    --accent: #915B3D; --accent-hover: #754533;
-    --row-hover: #F2EBE1; --sort-active: #B88557;
-    --shadow: 0 2px 12px rgba(49,26,23,0.08); --shadow-lg: 0 4px 24px rgba(49,26,23,0.12);
-    --copied-bg: #dcfce7; --copied-text: #166534;
-    --error-bg: #fef2f2; --error-border: #fca5a5; --error-text: #991b1b;
-  }
-  [data-theme="dark"] {
-    --bg: #0F0907; --surface: #1A0E0B; --surface2: #251510;
-    --border: #4a2520; --text: #F2EBE1; --text-dim: #B88557;
-    --accent: #C8A37C; --accent-hover: #DDC7AB;
-    --row-hover: #251510; --sort-active: #DDC7AB;
-    --shadow: 0 2px 12px rgba(0,0,0,0.4); --shadow-lg: 0 4px 24px rgba(0,0,0,0.6);
-    --copied-bg: #14532d; --copied-text: #86efac;
-    --error-bg: #2d1515; --error-border: #7f1d1d; --error-text: #fca5a5;
-  }
+            [data-theme="auto"] {
+                --bg: #f8f4ee;
+                --surface: #ffffff;
+                --surface2: #f2ebe1;
+                --border: #ede3d4;
+                --text: #311a17;
+                --text-dim: #9f6c45;
+                --accent: #915b3d;
+                --accent-hover: #754533;
+                --row-hover: #f2ebe1;
+                --sort-active: #b88557;
+                --shadow: 0 2px 12px rgba(49, 26, 23, 0.08);
+                --shadow-lg: 0 4px 24px rgba(49, 26, 23, 0.12);
+                --copied-bg: #dcfce7;
+                --copied-text: #166534;
+                --error-bg: #fef2f2;
+                --error-border: #fca5a5;
+                --error-text: #991b1b;
+            }
+            @media (prefers-color-scheme: dark) {
+                [data-theme="auto"] {
+                    --bg: #0f0907;
+                    --surface: #1a0e0b;
+                    --surface2: #251510;
+                    --border: #4a2520;
+                    --text: #f2ebe1;
+                    --text-dim: #b88557;
+                    --accent: #c8a37c;
+                    --accent-hover: #ddc7ab;
+                    --row-hover: #251510;
+                    --sort-active: #ddc7ab;
+                    --shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+                    --shadow-lg: 0 4px 24px rgba(0, 0, 0, 0.6);
+                    --copied-bg: #14532d;
+                    --copied-text: #86efac;
+                    --error-bg: #2d1515;
+                    --error-border: #7f1d1d;
+                    --error-text: #fca5a5;
+                }
+            }
+            [data-theme="light"] {
+                --bg: #f8f4ee;
+                --surface: #ffffff;
+                --surface2: #f2ebe1;
+                --border: #ede3d4;
+                --text: #311a17;
+                --text-dim: #9f6c45;
+                --accent: #915b3d;
+                --accent-hover: #754533;
+                --row-hover: #f2ebe1;
+                --sort-active: #b88557;
+                --shadow: 0 2px 12px rgba(49, 26, 23, 0.08);
+                --shadow-lg: 0 4px 24px rgba(49, 26, 23, 0.12);
+                --copied-bg: #dcfce7;
+                --copied-text: #166534;
+                --error-bg: #fef2f2;
+                --error-border: #fca5a5;
+                --error-text: #991b1b;
+            }
+            [data-theme="dark"] {
+                --bg: #0f0907;
+                --surface: #1a0e0b;
+                --surface2: #251510;
+                --border: #4a2520;
+                --text: #f2ebe1;
+                --text-dim: #b88557;
+                --accent: #c8a37c;
+                --accent-hover: #ddc7ab;
+                --row-hover: #251510;
+                --sort-active: #ddc7ab;
+                --shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+                --shadow-lg: 0 4px 24px rgba(0, 0, 0, 0.6);
+                --copied-bg: #14532d;
+                --copied-text: #86efac;
+                --error-bg: #2d1515;
+                --error-border: #7f1d1d;
+                --error-text: #fca5a5;
+            }
 
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-    background: var(--bg); color: var(--text);
-    line-height: 1.5; min-height: 100vh;
-    transition: background var(--transition), color var(--transition);
-  }
-  .container { max-width: 1400px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+            *,
+            *::before,
+            *::after {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+            body {
+                font-family:
+                    "Plus Jakarta Sans",
+                    -apple-system,
+                    BlinkMacSystemFont,
+                    "Segoe UI",
+                    system-ui,
+                    sans-serif;
+                background: var(--bg);
+                color: var(--text);
+                line-height: 1.5;
+                min-height: 100vh;
+                transition:
+                    background var(--transition),
+                    color var(--transition);
+            }
+            .container {
+                max-width: 1400px;
+                margin: 0 auto;
+                padding: 2rem 1.5rem 4rem;
+            }
 
-  header {
-    display: flex; align-items: flex-start; justify-content: space-between;
-    gap: 1rem; margin-bottom: 1.75rem; flex-wrap: wrap;
-  }
-  .header-left { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
-  .header-logo { width: 42px; height: 42px; flex-shrink: 0; display: flex; align-items: center; }
-  .header-logo svg { width: 42px; height: 42px; }
-  .logo-light { display: block; }
-  .logo-dark  { display: none; }
-  [data-theme="dark"] .logo-light  { display: none; }
-  [data-theme="dark"] .logo-dark   { display: block; }
-  @media (prefers-color-scheme: dark) {
-    [data-theme="auto"] .logo-light { display: none; }
-    [data-theme="auto"] .logo-dark  { display: block; }
-  }
-  .header-titles h1 {
-    font-size: 1.65rem; font-weight: 800;
-    color: #311A17;
-  }
-  [data-theme="dark"] .header-titles h1 { color: #F2EBE1; }
-  @media (prefers-color-scheme: dark) {
-    [data-theme="auto"] .header-titles h1 { color: #F2EBE1; }
-  }
-  .header-titles p { color: var(--text-dim); font-size: 0.85rem; margin-top: 0.15rem; }
-  .header-titles p a { color: var(--accent); text-decoration: none; }
-  .header-titles p a:hover { text-decoration: underline; }
-  .header-right { display: flex; gap: 0.5rem; align-items: center; flex-shrink: 0; }
+            header {
+                display: flex;
+                align-items: flex-start;
+                justify-content: space-between;
+                gap: 1rem;
+                margin-bottom: 1.75rem;
+                flex-wrap: wrap;
+            }
+            .header-left {
+                display: flex;
+                align-items: center;
+                gap: 0.6rem;
+                flex-wrap: wrap;
+            }
+            .header-logo {
+                width: 42px;
+                height: 42px;
+                flex-shrink: 0;
+                display: flex;
+                align-items: center;
+            }
+            .header-logo svg {
+                width: 42px;
+                height: 42px;
+            }
+            .logo-light {
+                display: block;
+            }
+            .logo-dark {
+                display: none;
+            }
+            [data-theme="dark"] .logo-light {
+                display: none;
+            }
+            [data-theme="dark"] .logo-dark {
+                display: block;
+            }
+            @media (prefers-color-scheme: dark) {
+                [data-theme="auto"] .logo-light {
+                    display: none;
+                }
+                [data-theme="auto"] .logo-dark {
+                    display: block;
+                }
+            }
+            .header-titles h1 {
+                font-size: 1.65rem;
+                font-weight: 800;
+                color: #311a17;
+            }
+            [data-theme="dark"] .header-titles h1 {
+                color: #f2ebe1;
+            }
+            @media (prefers-color-scheme: dark) {
+                [data-theme="auto"] .header-titles h1 {
+                    color: #f2ebe1;
+                }
+            }
+            .header-titles p {
+                color: var(--text-dim);
+                font-size: 0.85rem;
+                margin-top: 0.15rem;
+            }
+            .header-titles p a {
+                color: var(--accent);
+                text-decoration: none;
+            }
+            .header-titles p a:hover {
+                text-decoration: underline;
+            }
+            .header-right {
+                display: flex;
+                gap: 0.5rem;
+                align-items: center;
+                flex-shrink: 0;
+            }
 
-  .btn {
-    display: inline-flex; align-items: center; gap: 0.4rem;
-    padding: 0.5rem 0.9rem; border-radius: 8px;
-    border: 1px solid var(--border); background: var(--surface); color: var(--text);
-    font-size: 0.82rem; font-weight: 500; cursor: pointer; white-space: nowrap;
-    transition: background var(--transition), border-color var(--transition), color var(--transition);
-  }
-  .btn:hover { background: var(--surface2); border-color: var(--accent); color: var(--accent); }
-  .btn svg { width: 15px; height: 15px; flex-shrink: 0; }
-  .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .btn-accent:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; }
-  [data-theme="dark"] .btn-accent { color: #311A17; }
-  [data-theme="dark"] .btn-accent:hover { color: #311A17; }
-  @media (prefers-color-scheme: dark) {
-    [data-theme="auto"] .btn-accent { color: #311A17; }
-    [data-theme="auto"] .btn-accent:hover { color: #311A17; }
-  }
+            .btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.4rem;
+                padding: 0.5rem 0.9rem;
+                border-radius: 8px;
+                border: 1px solid var(--border);
+                background: var(--surface);
+                color: var(--text);
+                font-size: 0.82rem;
+                font-weight: 500;
+                cursor: pointer;
+                white-space: nowrap;
+                transition:
+                    background var(--transition),
+                    border-color var(--transition),
+                    color var(--transition);
+            }
+            .btn:hover {
+                background: var(--surface2);
+                border-color: var(--accent);
+                color: var(--accent);
+            }
+            .btn svg {
+                width: 15px;
+                height: 15px;
+                flex-shrink: 0;
+            }
+            .btn-accent {
+                background: var(--accent);
+                border-color: var(--accent);
+                color: #fff;
+            }
+            .btn-accent:hover {
+                background: var(--accent-hover);
+                border-color: var(--accent-hover);
+                color: #fff;
+            }
+            [data-theme="dark"] .btn-accent {
+                color: #311a17;
+            }
+            [data-theme="dark"] .btn-accent:hover {
+                color: #311a17;
+            }
+            @media (prefers-color-scheme: dark) {
+                [data-theme="auto"] .btn-accent {
+                    color: #311a17;
+                }
+                [data-theme="auto"] .btn-accent:hover {
+                    color: #311a17;
+                }
+            }
 
-  .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.75rem; }
-  .card {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 1rem 1.25rem;
-    box-shadow: var(--shadow); transition: background var(--transition), border-color var(--transition);
-  }
-  .card-label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 0.35rem; }
-  .card-value { font-size: 1.25rem; font-weight: 700; color: var(--accent); line-height: 1.2; }
-  .card-sub { font-size: 0.75rem; color: var(--text-dim); margin-top: 0.3rem; line-height: 1.5; }
-  .card-sub code { font-family: 'JetBrains Mono','Fira Code','Courier New',monospace; font-size: 0.72rem; }
+            .summary {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+                gap: 1rem;
+                margin-bottom: 1.75rem;
+            }
+            .card {
+                background: var(--surface);
+                border: 1px solid var(--border);
+                border-radius: var(--radius);
+                padding: 1rem 1.25rem;
+                box-shadow: var(--shadow);
+                transition:
+                    background var(--transition),
+                    border-color var(--transition);
+            }
+            .card-label {
+                font-size: 0.75rem;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.06em;
+                color: var(--text-dim);
+                margin-bottom: 0.35rem;
+            }
+            .card-value {
+                font-size: 1.25rem;
+                font-weight: 700;
+                color: var(--accent);
+                line-height: 1.2;
+            }
+            .card-sub {
+                font-size: 0.75rem;
+                color: var(--text-dim);
+                margin-top: 0.3rem;
+                line-height: 1.5;
+            }
+            .card-sub code {
+                font-family:
+                    "JetBrains Mono", "Fira Code", "Courier New", monospace;
+                font-size: 0.72rem;
+            }
 
-  .toolbar { display: flex; gap: 0.75rem; margin-bottom: 1.25rem; flex-wrap: wrap; align-items: center; }
-  .search-wrap { flex: 1; min-width: 220px; position: relative; }
-  .search-wrap .icon-search {
-    position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
-    width: 16px; height: 16px; color: var(--text-dim); pointer-events: none;
-  }
-  .search-wrap input {
-    width: 100%; padding: 0.6rem 2.2rem 0.6rem 2.2rem;
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: 8px; color: var(--text); font-size: 0.875rem; outline: none;
-    transition: border-color var(--transition), background var(--transition);
-  }
-  .search-wrap input:focus { border-color: var(--accent); }
-  .search-wrap input::placeholder { color: var(--text-dim); }
-  .btn-clear {
-    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
-    background: none; border: none; cursor: pointer; color: var(--text-dim);
-    display: none; padding: 2px; line-height: 1;
-  }
-  .btn-clear:hover { color: var(--text); }
-  .btn-clear svg { width: 14px; height: 14px; }
+            .toolbar {
+                display: flex;
+                gap: 0.75rem;
+                margin-bottom: 1.25rem;
+                flex-wrap: wrap;
+                align-items: center;
+            }
+            .search-wrap {
+                flex: 1;
+                min-width: 220px;
+                position: relative;
+            }
+            .search-wrap .icon-search {
+                position: absolute;
+                left: 11px;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 16px;
+                height: 16px;
+                color: var(--text-dim);
+                pointer-events: none;
+            }
+            .search-wrap input {
+                width: 100%;
+                padding: 0.6rem 2.2rem 0.6rem 2.2rem;
+                background: var(--surface);
+                border: 1px solid var(--border);
+                border-radius: 8px;
+                color: var(--text);
+                font-size: 0.875rem;
+                outline: none;
+                transition:
+                    border-color var(--transition),
+                    background var(--transition);
+            }
+            .search-wrap input:focus {
+                border-color: var(--accent);
+            }
+            .search-wrap input::placeholder {
+                color: var(--text-dim);
+            }
+            .btn-clear {
+                position: absolute;
+                right: 8px;
+                top: 50%;
+                transform: translateY(-50%);
+                background: none;
+                border: none;
+                cursor: pointer;
+                color: var(--text-dim);
+                display: none;
+                padding: 2px;
+                line-height: 1;
+            }
+            .btn-clear:hover {
+                color: var(--text);
+            }
+            .btn-clear svg {
+                width: 14px;
+                height: 14px;
+            }
 
-  select.filter-select {
-    padding: 0.6rem 0.85rem; background: var(--surface);
-    border: 1px solid var(--border); border-radius: 8px;
-    color: var(--text); font-size: 0.875rem; outline: none; cursor: pointer;
-    transition: border-color var(--transition), background var(--transition);
-  }
-  select.filter-select:focus { border-color: var(--accent); }
-  .result-count { font-size: 0.82rem; color: var(--text-dim); white-space: nowrap; }
-  .result-count strong { color: var(--text); }
+            select.filter-select {
+                padding: 0.6rem 0.85rem;
+                background: var(--surface);
+                border: 1px solid var(--border);
+                border-radius: 8px;
+                color: var(--text);
+                font-size: 0.875rem;
+                outline: none;
+                cursor: pointer;
+                transition:
+                    border-color var(--transition),
+                    background var(--transition);
+            }
+            select.filter-select:focus {
+                border-color: var(--accent);
+            }
+            .result-count {
+                font-size: 0.82rem;
+                color: var(--text-dim);
+                white-space: nowrap;
+            }
+            .result-count strong {
+                color: var(--text);
+            }
 
-  .table-wrap {
-    overflow-x: auto; border-radius: var(--radius);
-    border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow);
-  }
-  table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
-  thead { background: var(--surface2); position: sticky; top: 0; z-index: 2; }
-  th {
-    padding: 0.75rem 1rem; text-align: left;
-    font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
-    letter-spacing: 0.05em; color: var(--text-dim); cursor: pointer;
-    user-select: none; white-space: nowrap; border-bottom: 1px solid var(--border);
-    transition: color var(--transition);
-  }
-  th:hover { color: var(--accent); }
-  th.sorted { color: var(--sort-active); }
-  .sort-arr { display: inline-block; margin-left: 4px; opacity: 0.3; font-size: 0.65rem; }
-  th.sorted .sort-arr { opacity: 1; }
-  td { padding: 0.7rem 1rem; border-bottom: 1px solid var(--border); vertical-align: middle; transition: background var(--transition); }
-  tbody tr:last-child td { border-bottom: none; }
-  tbody tr:hover td { background: var(--row-hover); }
-  td.num { font-family: 'JetBrains Mono','Fira Code','Courier New',monospace; font-size: 0.82rem; text-align: right; white-space: nowrap; }
-  .na { color: var(--text-dim); font-style: italic; }
+            .table-wrap {
+                overflow-x: auto;
+                border-radius: var(--radius);
+                border: 1px solid var(--border);
+                background: var(--surface);
+                box-shadow: var(--shadow);
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 0.875rem;
+            }
+            thead {
+                background: var(--surface2);
+                position: sticky;
+                top: 0;
+                z-index: 2;
+            }
+            th {
+                padding: 0.75rem 1rem;
+                text-align: left;
+                font-size: 0.75rem;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                color: var(--text-dim);
+                cursor: pointer;
+                user-select: none;
+                white-space: nowrap;
+                border-bottom: 1px solid var(--border);
+                transition: color var(--transition);
+            }
+            th:hover {
+                color: var(--accent);
+            }
+            th.sorted {
+                color: var(--sort-active);
+            }
+            .sort-arr {
+                display: inline-block;
+                margin-left: 4px;
+                opacity: 0.3;
+                font-size: 0.65rem;
+            }
+            th.sorted .sort-arr {
+                opacity: 1;
+            }
+            td {
+                padding: 0.7rem 1rem;
+                border-bottom: 1px solid var(--border);
+                vertical-align: middle;
+                transition: background var(--transition);
+            }
+            tbody tr:last-child td {
+                border-bottom: none;
+            }
+            tbody tr:hover td {
+                background: var(--row-hover);
+            }
+            td.num {
+                font-family:
+                    "JetBrains Mono", "Fira Code", "Courier New", monospace;
+                font-size: 0.82rem;
+                text-align: right;
+                white-space: nowrap;
+            }
+            .na {
+                color: var(--text-dim);
+                font-style: italic;
+            }
 
-  .model-id {
-    font-family: 'JetBrains Mono','Fira Code','Courier New',monospace; font-size: 0.8rem;
-    cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
-    padding: 3px 7px; border-radius: 6px; border: 1px solid transparent;
-    transition: background var(--transition), border-color var(--transition), color var(--transition);
-    word-break: break-all;
-  }
-  .model-id:hover { background: var(--surface2); border-color: var(--border); color: var(--accent); }
-  .model-id.copied { background: var(--copied-bg); color: var(--copied-text); border-color: var(--copied-text); }
-  .model-id svg { width: 12px; height: 12px; flex-shrink: 0; opacity: 0.6; }
+            .model-id {
+                font-family:
+                    "JetBrains Mono", "Fira Code", "Courier New", monospace;
+                font-size: 0.8rem;
+                cursor: pointer;
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                padding: 3px 7px;
+                border-radius: 6px;
+                border: 1px solid transparent;
+                transition:
+                    background var(--transition),
+                    border-color var(--transition),
+                    color var(--transition);
+                word-break: break-all;
+            }
+            .model-id:hover {
+                background: var(--surface2);
+                border-color: var(--border);
+                color: var(--accent);
+            }
+            .model-id.copied {
+                background: var(--copied-bg);
+                color: var(--copied-text);
+                border-color: var(--copied-text);
+            }
+            .model-id svg {
+                width: 12px;
+                height: 12px;
+                flex-shrink: 0;
+                opacity: 0.6;
+            }
 
-  .provider-badge {
-    display: inline-flex; align-items: center; gap: 5px;
-    padding: 3px 9px; border-radius: 99px;
-    font-size: 0.75rem; font-weight: 600; white-space: nowrap;
-    border: 1px solid transparent; cursor: pointer;
-    transition: opacity 0.15s, box-shadow 0.15s;
-  }
-  .provider-badge:hover { opacity: 0.85; box-shadow: 0 0 0 2px var(--accent); }
-  .provider-badge.active { box-shadow: 0 0 0 2px var(--accent); }
-  .provider-badge .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+            .provider-badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                padding: 3px 9px;
+                border-radius: 99px;
+                font-size: 0.75rem;
+                font-weight: 600;
+                white-space: nowrap;
+                border: 1px solid transparent;
+                cursor: pointer;
+                transition:
+                    opacity 0.15s,
+                    box-shadow 0.15s;
+            }
+            .provider-badge:hover {
+                opacity: 0.85;
+                box-shadow: 0 0 0 2px var(--accent);
+            }
+            .provider-badge.active {
+                box-shadow: 0 0 0 2px var(--accent);
+            }
+            .provider-badge .dot {
+                width: 7px;
+                height: 7px;
+                border-radius: 50%;
+                flex-shrink: 0;
+            }
 
-  .pv-openai     { background:#f0fdf4; color:#166534; border-color:#86efac; }
-  .pv-anthropic  { background:#fff7ed; color:#9a3412; border-color:#fdba74; }
-  .pv-google     { background:#eff6ff; color:#1d4ed8; border-color:#93c5fd; }
-  .pv-mistral    { background:#fdf4ff; color:#7e22ce; border-color:#d8b4fe; }
-  .pv-xai        { background:#f1f5f9; color:#0f172a; border-color:#94a3b8; }
-  .pv-meta       { background:#eef2ff; color:#3730a3; border-color:#a5b4fc; }
-  .pv-zhipu      { background:#fefce8; color:#854d0e; border-color:#fde047; }
-  .pv-alibaba    { background:#fff1f2; color:#9f1239; border-color:#fda4af; }
-  .pv-deepseek   { background:#ecfeff; color:#155e75; border-color:#67e8f9; }
-  .pv-cohere     { background:#fff8f0; color:#92400e; border-color:#fbbf24; }
-  .pv-nvidia     { background:#f0fdf4; color:#14532d; border-color:#4ade80; }
-  .pv-01ai       { background:#fff0f9; color:#831843; border-color:#f9a8d4; }
-  .pv-perplexity { background:#f0f9ff; color:#075985; border-color:#7dd3fc; }
-  .pv-moonshot   { background:#f5f3ff; color:#4c1d95; border-color:#c4b5fd; }
-  .pv-unknown    { background:#f8fafc; color:#475569; border-color:#cbd5e1; }
+            .pv-openai {
+                background: #f0fdf4;
+                color: #166534;
+                border-color: #86efac;
+            }
+            .pv-anthropic {
+                background: #fff7ed;
+                color: #9a3412;
+                border-color: #fdba74;
+            }
+            .pv-google {
+                background: #eff6ff;
+                color: #1d4ed8;
+                border-color: #93c5fd;
+            }
+            .pv-mistral {
+                background: #fdf4ff;
+                color: #7e22ce;
+                border-color: #d8b4fe;
+            }
+            .pv-xai {
+                background: #f1f5f9;
+                color: #0f172a;
+                border-color: #94a3b8;
+            }
+            .pv-meta {
+                background: #eef2ff;
+                color: #3730a3;
+                border-color: #a5b4fc;
+            }
+            .pv-zhipu {
+                background: #fefce8;
+                color: #854d0e;
+                border-color: #fde047;
+            }
+            .pv-alibaba {
+                background: #fff1f2;
+                color: #9f1239;
+                border-color: #fda4af;
+            }
+            .pv-deepseek {
+                background: #ecfeff;
+                color: #155e75;
+                border-color: #67e8f9;
+            }
+            .pv-cohere {
+                background: #fff8f0;
+                color: #92400e;
+                border-color: #fbbf24;
+            }
+            .pv-nvidia {
+                background: #f0fdf4;
+                color: #14532d;
+                border-color: #4ade80;
+            }
+            .pv-01ai {
+                background: #fff0f9;
+                color: #831843;
+                border-color: #f9a8d4;
+            }
+            .pv-perplexity {
+                background: #f0f9ff;
+                color: #075985;
+                border-color: #7dd3fc;
+            }
+            .pv-moonshot {
+                background: #f5f3ff;
+                color: #4c1d95;
+                border-color: #c4b5fd;
+            }
+            .pv-unknown {
+                background: #f8fafc;
+                color: #475569;
+                border-color: #cbd5e1;
+            }
 
-  [data-theme="dark"] .pv-openai     { background:#052e16; color:#86efac; border-color:#166534; }
-  [data-theme="dark"] .pv-anthropic  { background:#431407; color:#fdba74; border-color:#9a3412; }
-  [data-theme="dark"] .pv-google     { background:#0c1f45; color:#93c5fd; border-color:#1d4ed8; }
-  [data-theme="dark"] .pv-mistral    { background:#2e0a4a; color:#d8b4fe; border-color:#7e22ce; }
-  [data-theme="dark"] .pv-xai        { background:#1e293b; color:#cbd5e1; border-color:#475569; }
-  [data-theme="dark"] .pv-meta       { background:#1e1b4b; color:#a5b4fc; border-color:#3730a3; }
-  [data-theme="dark"] .pv-zhipu      { background:#2a1a00; color:#fde047; border-color:#854d0e; }
-  [data-theme="dark"] .pv-alibaba    { background:#2d0a10; color:#fda4af; border-color:#9f1239; }
-  [data-theme="dark"] .pv-deepseek   { background:#042f2e; color:#67e8f9; border-color:#155e75; }
-  [data-theme="dark"] .pv-cohere     { background:#2a1500; color:#fbbf24; border-color:#92400e; }
-  [data-theme="dark"] .pv-nvidia     { background:#022c22; color:#4ade80; border-color:#14532d; }
-  [data-theme="dark"] .pv-01ai       { background:#3b0a28; color:#f9a8d4; border-color:#831843; }
-  [data-theme="dark"] .pv-perplexity { background:#012940; color:#7dd3fc; border-color:#075985; }
-  [data-theme="dark"] .pv-moonshot   { background:#1d0f40; color:#c4b5fd; border-color:#4c1d95; }
-  [data-theme="dark"] .pv-unknown    { background:#1e293b; color:#94a3b8; border-color:#334155; }
+            [data-theme="dark"] .pv-openai {
+                background: #052e16;
+                color: #86efac;
+                border-color: #166534;
+            }
+            [data-theme="dark"] .pv-anthropic {
+                background: #431407;
+                color: #fdba74;
+                border-color: #9a3412;
+            }
+            [data-theme="dark"] .pv-google {
+                background: #0c1f45;
+                color: #93c5fd;
+                border-color: #1d4ed8;
+            }
+            [data-theme="dark"] .pv-mistral {
+                background: #2e0a4a;
+                color: #d8b4fe;
+                border-color: #7e22ce;
+            }
+            [data-theme="dark"] .pv-xai {
+                background: #1e293b;
+                color: #cbd5e1;
+                border-color: #475569;
+            }
+            [data-theme="dark"] .pv-meta {
+                background: #1e1b4b;
+                color: #a5b4fc;
+                border-color: #3730a3;
+            }
+            [data-theme="dark"] .pv-zhipu {
+                background: #2a1a00;
+                color: #fde047;
+                border-color: #854d0e;
+            }
+            [data-theme="dark"] .pv-alibaba {
+                background: #2d0a10;
+                color: #fda4af;
+                border-color: #9f1239;
+            }
+            [data-theme="dark"] .pv-deepseek {
+                background: #042f2e;
+                color: #67e8f9;
+                border-color: #155e75;
+            }
+            [data-theme="dark"] .pv-cohere {
+                background: #2a1500;
+                color: #fbbf24;
+                border-color: #92400e;
+            }
+            [data-theme="dark"] .pv-nvidia {
+                background: #022c22;
+                color: #4ade80;
+                border-color: #14532d;
+            }
+            [data-theme="dark"] .pv-01ai {
+                background: #3b0a28;
+                color: #f9a8d4;
+                border-color: #831843;
+            }
+            [data-theme="dark"] .pv-perplexity {
+                background: #012940;
+                color: #7dd3fc;
+                border-color: #075985;
+            }
+            [data-theme="dark"] .pv-moonshot {
+                background: #1d0f40;
+                color: #c4b5fd;
+                border-color: #4c1d95;
+            }
+            [data-theme="dark"] .pv-unknown {
+                background: #1e293b;
+                color: #94a3b8;
+                border-color: #334155;
+            }
 
-  @media (prefers-color-scheme: dark) {
-    [data-theme="auto"] .pv-openai     { background:#052e16; color:#86efac; border-color:#166534; }
-    [data-theme="auto"] .pv-anthropic  { background:#431407; color:#fdba74; border-color:#9a3412; }
-    [data-theme="auto"] .pv-google     { background:#0c1f45; color:#93c5fd; border-color:#1d4ed8; }
-    [data-theme="auto"] .pv-mistral    { background:#2e0a4a; color:#d8b4fe; border-color:#7e22ce; }
-    [data-theme="auto"] .pv-xai        { background:#1e293b; color:#cbd5e1; border-color:#475569; }
-    [data-theme="auto"] .pv-meta       { background:#1e1b4b; color:#a5b4fc; border-color:#3730a3; }
-    [data-theme="auto"] .pv-zhipu      { background:#2a1a00; color:#fde047; border-color:#854d0e; }
-    [data-theme="auto"] .pv-alibaba    { background:#2d0a10; color:#fda4af; border-color:#9f1239; }
-    [data-theme="auto"] .pv-deepseek   { background:#042f2e; color:#67e8f9; border-color:#155e75; }
-    [data-theme="auto"] .pv-cohere     { background:#2a1500; color:#fbbf24; border-color:#92400e; }
-    [data-theme="auto"] .pv-nvidia     { background:#022c22; color:#4ade80; border-color:#14532d; }
-    [data-theme="auto"] .pv-01ai       { background:#3b0a28; color:#f9a8d4; border-color:#831843; }
-    [data-theme="auto"] .pv-perplexity { background:#012940; color:#7dd3fc; border-color:#075985; }
-    [data-theme="auto"] .pv-moonshot   { background:#1d0f40; color:#c4b5fd; border-color:#4c1d95; }
-    [data-theme="auto"] .pv-unknown    { background:#1e293b; color:#94a3b8; border-color:#334155; }
-  }
+            @media (prefers-color-scheme: dark) {
+                [data-theme="auto"] .pv-openai {
+                    background: #052e16;
+                    color: #86efac;
+                    border-color: #166534;
+                }
+                [data-theme="auto"] .pv-anthropic {
+                    background: #431407;
+                    color: #fdba74;
+                    border-color: #9a3412;
+                }
+                [data-theme="auto"] .pv-google {
+                    background: #0c1f45;
+                    color: #93c5fd;
+                    border-color: #1d4ed8;
+                }
+                [data-theme="auto"] .pv-mistral {
+                    background: #2e0a4a;
+                    color: #d8b4fe;
+                    border-color: #7e22ce;
+                }
+                [data-theme="auto"] .pv-xai {
+                    background: #1e293b;
+                    color: #cbd5e1;
+                    border-color: #475569;
+                }
+                [data-theme="auto"] .pv-meta {
+                    background: #1e1b4b;
+                    color: #a5b4fc;
+                    border-color: #3730a3;
+                }
+                [data-theme="auto"] .pv-zhipu {
+                    background: #2a1a00;
+                    color: #fde047;
+                    border-color: #854d0e;
+                }
+                [data-theme="auto"] .pv-alibaba {
+                    background: #2d0a10;
+                    color: #fda4af;
+                    border-color: #9f1239;
+                }
+                [data-theme="auto"] .pv-deepseek {
+                    background: #042f2e;
+                    color: #67e8f9;
+                    border-color: #155e75;
+                }
+                [data-theme="auto"] .pv-cohere {
+                    background: #2a1500;
+                    color: #fbbf24;
+                    border-color: #92400e;
+                }
+                [data-theme="auto"] .pv-nvidia {
+                    background: #022c22;
+                    color: #4ade80;
+                    border-color: #14532d;
+                }
+                [data-theme="auto"] .pv-01ai {
+                    background: #3b0a28;
+                    color: #f9a8d4;
+                    border-color: #831843;
+                }
+                [data-theme="auto"] .pv-perplexity {
+                    background: #012940;
+                    color: #7dd3fc;
+                    border-color: #075985;
+                }
+                [data-theme="auto"] .pv-moonshot {
+                    background: #1d0f40;
+                    color: #c4b5fd;
+                    border-color: #4c1d95;
+                }
+                [data-theme="auto"] .pv-unknown {
+                    background: #1e293b;
+                    color: #94a3b8;
+                    border-color: #334155;
+                }
+            }
 
-  mark { background:#fde68a; color:#78350f; border-radius:2px; padding:0 1px; }
-  [data-theme="dark"] mark { background:#78350f; color:#fde68a; }
-  @media (prefers-color-scheme: dark) { [data-theme="auto"] mark { background:#78350f; color:#fde68a; } }
+            mark {
+                background: #fde68a;
+                color: #78350f;
+                border-radius: 2px;
+                padding: 0 1px;
+            }
+            [data-theme="dark"] mark {
+                background: #78350f;
+                color: #fde68a;
+            }
+            @media (prefers-color-scheme: dark) {
+                [data-theme="auto"] mark {
+                    background: #78350f;
+                    color: #fde68a;
+                }
+            }
 
-  .cards-view { display: none; flex-direction: column; gap: 0.75rem; }
-  .model-card {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 1rem; box-shadow: var(--shadow);
-  }
-  .model-card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.75rem; }
-  .model-card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
-  .model-card-field { background: var(--surface2); border-radius: 6px; padding: 0.5rem 0.65rem; }
-  .model-card-field .field-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; color: var(--text-dim); margin-bottom: 0.15rem; }
-  .model-card-field .field-val { font-size: 0.82rem; font-family: 'JetBrains Mono',monospace; font-weight: 600; color: var(--text); }
+            .cards-view {
+                display: none;
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+            .model-card {
+                background: var(--surface);
+                border: 1px solid var(--border);
+                border-radius: var(--radius);
+                padding: 1rem;
+                box-shadow: var(--shadow);
+            }
+            .model-card-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                gap: 0.5rem;
+                margin-bottom: 0.75rem;
+            }
+            .model-card-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 0.5rem;
+            }
+            .model-card-field {
+                background: var(--surface2);
+                border-radius: 6px;
+                padding: 0.5rem 0.65rem;
+            }
+            .model-card-field .field-label {
+                font-size: 0.7rem;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                font-weight: 600;
+                color: var(--text-dim);
+                margin-bottom: 0.15rem;
+            }
+            .model-card-field .field-val {
+                font-size: 0.82rem;
+                font-family: "JetBrains Mono", monospace;
+                font-weight: 600;
+                color: var(--text);
+            }
 
-  .error-box {
-    background: var(--error-bg); border: 1px solid var(--error-border);
-    color: var(--error-text); border-radius: var(--radius);
-    padding: 1rem 1.25rem; font-size: 0.875rem;
-    display: flex; align-items: flex-start; gap: 0.75rem;
-  }
-  .error-box svg { width: 20px; height: 20px; flex-shrink: 0; margin-top: 1px; }
+            .error-box {
+                background: var(--error-bg);
+                border: 1px solid var(--error-border);
+                color: var(--error-text);
+                border-radius: var(--radius);
+                padding: 1rem 1.25rem;
+                font-size: 0.875rem;
+                display: flex;
+                align-items: flex-start;
+                gap: 0.75rem;
+            }
+            .error-box svg {
+                width: 20px;
+                height: 20px;
+                flex-shrink: 0;
+                margin-top: 1px;
+            }
 
-  .spinner { display: flex; align-items: center; justify-content: center; gap: 0.75rem; padding: 3rem; color: var(--text-dim); font-size: 0.9rem; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .spinner svg { animation: spin 0.8s linear infinite; width: 22px; height: 22px; }
+            .spinner {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.75rem;
+                padding: 3rem;
+                color: var(--text-dim);
+                font-size: 0.9rem;
+            }
+            @keyframes spin {
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+            .spinner svg {
+                animation: spin 0.8s linear infinite;
+                width: 22px;
+                height: 22px;
+            }
 
-  .disclaimer {
-    margin-top: 2.5rem; padding: 1rem 1.25rem;
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); font-size: 0.78rem; color: var(--text-dim); line-height: 1.6;
-    display: flex; flex-direction: column; gap: 0.5rem;
-  }
-  .disclaimer-row { display: flex; gap: 0.75rem; align-items: baseline; }
-  .disclaimer-label { flex-shrink: 0; width: 9rem; font-weight: 600; color: var(--text); }
-  .disclaimer strong { color: var(--text); }
-  .disclaimer a { color: var(--accent); text-decoration: none; }
-  .disclaimer a:hover { text-decoration: underline; }
+            .disclaimer {
+                margin-top: 2.5rem;
+                padding: 1rem 1.25rem;
+                background: var(--surface);
+                border: 1px solid var(--border);
+                border-radius: var(--radius);
+                font-size: 0.78rem;
+                color: var(--text-dim);
+                line-height: 1.6;
+                display: flex;
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            .disclaimer-row {
+                display: flex;
+                gap: 0.75rem;
+                align-items: baseline;
+            }
+            .disclaimer-label {
+                flex-shrink: 0;
+                width: 9rem;
+                font-weight: 600;
+                color: var(--text);
+            }
+            .disclaimer strong {
+                color: var(--text);
+            }
+            .disclaimer a {
+                color: var(--accent);
+                text-decoration: none;
+            }
+            .disclaimer a:hover {
+                text-decoration: underline;
+            }
 
-  @media (max-width: 640px) {
-    .container { padding: 1.25rem 1rem 3rem; }
-    header { flex-direction: column; }
-    .header-titles h1 { font-size: 1.35rem; }
-    .table-wrap { display: none; }
-    .cards-view { display: flex; }
-    .summary { grid-template-columns: 1fr 1fr; }
-    .card-value { font-size: 1rem; }
-    .toolbar { gap: 0.5rem; }
-    .search-wrap { flex: 1 1 100%; min-width: 0; }
-    #sortColSelect { flex: 1; min-width: 0; }
-    #sortDirBtn { flex-shrink: 0; }
-  }
-</style>
-</head>
-<body>
-<div class="container">
+            @media (max-width: 640px) {
+                .container {
+                    padding: 1.25rem 1rem 3rem;
+                }
+                header {
+                    flex-direction: column;
+                }
+                .header-titles h1 {
+                    font-size: 1.35rem;
+                }
+                .table-wrap {
+                    display: none;
+                }
+                .cards-view {
+                    display: flex;
+                }
+                .summary {
+                    grid-template-columns: 1fr 1fr;
+                }
+                .card-value {
+                    font-size: 1rem;
+                }
+                .toolbar {
+                    gap: 0.5rem;
+                }
+                .search-wrap {
+                    flex: 1 1 100%;
+                    min-width: 0;
+                }
+                #sortColSelect {
+                    flex: 1;
+                    min-width: 0;
+                }
+                #sortDirBtn {
+                    flex-shrink: 0;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <header>
+                <div class="header-left">
+                    <div class="header-logo">
+                        <img
+                            class="logo-light"
+                            src="logo.svg"
+                            alt="Mammouth AI"
+                            width="42"
+                            height="42"
+                        />
+                        <img
+                            class="logo-dark"
+                            src="logo-dark.svg"
+                            alt="Mammouth AI"
+                            width="42"
+                            height="42"
+                        />
+                    </div>
+                    <div class="header-titles">
+                        <h1>Mammouth AI – Model Explorer</h1>
+                        <p>
+                            Live data from
+                            <a
+                                href="https://api.mammouth.ai/public/models"
+                                target="_blank"
+                                rel="noopener"
+                                >api.mammouth.ai/public/models</a
+                            >
+                        </p>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button class="btn" id="themeToggle" title="Toggle theme">
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            id="themeIcon"
+                        >
+                            <circle cx="12" cy="12" r="5" />
+                            <line x1="12" y1="1" x2="12" y2="3" />
+                            <line x1="12" y1="21" x2="12" y2="23" />
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                            <line x1="1" y1="12" x2="3" y2="12" />
+                            <line x1="21" y1="12" x2="23" y2="12" />
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                        </svg>
+                        <span id="themeLabel">Auto</span>
+                    </button>
+                    <button class="btn btn-accent" id="refreshBtn">
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <polyline points="23 4 23 10 17 10" />
+                            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+                        </svg>
+                        Refresh
+                    </button>
+                </div>
+            </header>
 
-  <header>
-    <div class="header-left">
-      <div class="header-logo">
-        <img class="logo-light" src="logo.svg" alt="Mammouth AI" width="42" height="42">
-        <img class="logo-dark" src="logo-dark.svg" alt="Mammouth AI" width="42" height="42">
-      </div>
-      <div class="header-titles">
-        <h1>Mammouth AI – Model Explorer</h1>
-        <p>Live data from <a href="https://api.mammouth.ai/public/models" target="_blank" rel="noopener">api.mammouth.ai/public/models</a></p>
-      </div>
-    </div>
-    <div class="header-right">
-      <button class="btn" id="themeToggle" title="Toggle theme">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="themeIcon">
-          <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
-          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-          <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
-          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-        </svg>
-        <span id="themeLabel">Auto</span>
-      </button>
-      <button class="btn btn-accent" id="refreshBtn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
-        </svg>
-        Refresh
-      </button>
-    </div>
-  </header>
+            <div class="summary" id="summary"></div>
 
-  <div class="summary" id="summary"></div>
+            <div class="toolbar">
+                <div class="search-wrap">
+                    <svg
+                        class="icon-search"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search models…"
+                        autocomplete="off"
+                        spellcheck="false"
+                    />
+                    <button class="btn-clear" id="clearSearch">
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <line x1="18" y1="6" x2="6" y2="18" />
+                            <line x1="6" y1="6" x2="18" y2="18" />
+                        </svg>
+                    </button>
+                </div>
+                <select class="filter-select" id="providerFilter">
+                    <option value="">All providers</option>
+                </select>
+                <select class="filter-select" id="sortColSelect">
+                    <option value="id">Sort: Model ID</option>
+                    <option value="provider">Sort: Provider</option>
+                    <option value="max_input">Sort: Max Input</option>
+                    <option value="max_output">Sort: Max Output</option>
+                    <option value="input_cost">Sort: Input Cost</option>
+                    <option value="output_cost">Sort: Output Cost</option>
+                </select>
+                <button
+                    class="btn"
+                    id="sortDirBtn"
+                    title="Toggle sort direction"
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        id="sortDirIcon"
+                    >
+                        <line x1="12" y1="5" x2="12" y2="19" />
+                        <polyline points="19 12 12 19 5 12" />
+                    </svg>
+                    <span id="sortDirLabel">Asc</span>
+                </button>
+                <span class="result-count" id="resultCount"></span>
+            </div>
 
-  <div class="toolbar">
-    <div class="search-wrap">
-      <svg class="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-      </svg>
-      <input type="text" id="searchInput" placeholder="Search models…" autocomplete="off" spellcheck="false">
-      <button class="btn-clear" id="clearSearch">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-        </svg>
-      </button>
-    </div>
-    <select class="filter-select" id="providerFilter"><option value="">All providers</option></select>
-    <select class="filter-select" id="sortColSelect">
-      <option value="id">Sort: Model ID</option>
-      <option value="provider">Sort: Provider</option>
-      <option value="max_input">Sort: Max Input</option>
-      <option value="max_output">Sort: Max Output</option>
-      <option value="input_cost">Sort: Input Cost</option>
-      <option value="output_cost">Sort: Output Cost</option>
-    </select>
-    <button class="btn" id="sortDirBtn" title="Toggle sort direction">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="sortDirIcon">
-        <line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>
-      </svg>
-      <span id="sortDirLabel">Asc</span>
-    </button>
-    <span class="result-count" id="resultCount"></span>
-  </div>
+            <div id="main">
+                <div class="spinner">
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                    >
+                        <path
+                            d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"
+                        />
+                    </svg>
+                    Fetching models…
+                </div>
+            </div>
 
-  <div id="main">
-    <div class="spinner">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
-      </svg>
-      Fetching models…
-    </div>
-  </div>
+            <div class="disclaimer">
+                <div class="disclaimer-row">
+                    <span class="disclaimer-label">⚠️ Important</span>
+                    <span
+                        >This is an independent, unofficial project. It is
+                        <strong
+                            >not affiliated with, endorsed by, or connected to
+                            Mammouth AI</strong
+                        >
+                        in any way.</span
+                    >
+                </div>
+                <div class="disclaimer-row">
+                    <span class="disclaimer-label">📡 Data source</span>
+                    <span
+                        >All data is fetched live from the public API at
+                        <a
+                            href="https://api.mammouth.ai/public/models"
+                            target="_blank"
+                            rel="noopener"
+                            >api.mammouth.ai/public/models</a
+                        >
+                        and presented for informational purposes only. No
+                        liability is accepted for the accuracy, completeness, or
+                        timeliness of the information shown. Always verify
+                        pricing and model details directly with
+                        <a
+                            href="https://mammouth.ai"
+                            target="_blank"
+                            rel="noopener"
+                            >Mammouth AI</a
+                        >
+                        before making any decisions.</span
+                    >
+                </div>
+                <div class="disclaimer-row">
+                    <span class="disclaimer-label">🖼️ Logos</span>
+                    <span
+                        >The Mammouth AI logos are used with kind permission
+                        from Mammouth AI.</span
+                    >
+                </div>
+                <div class="disclaimer-row">
+                    <span class="disclaimer-label">💻 Source code</span>
+                    <span
+                        ><a
+                            href="https://codeberg.org/nichu42/mammouth-model-explorer"
+                            target="_blank"
+                            rel="noopener"
+                            >Available on Codeberg</a
+                        >
+                        under the AGPL-3.0 license.</span
+                    >
+                </div>
+            </div>
+        </div>
+        <script>
+            const PROVIDER_RULES = [
+                {
+                    key: "anthropic",
+                    label: "Anthropic",
+                    cls: "pv-anthropic",
+                    dot: "#f97316",
+                    re: /^claude|^mythos/i,
+                },
+                {
+                    key: "google",
+                    label: "Google",
+                    cls: "pv-google",
+                    dot: "#3b82f6",
+                    re: /^gemini|^palm|^bison|^gecko/i,
+                },
+                {
+                    key: "moonshot",
+                    label: "Moonshot AI",
+                    cls: "pv-moonshot",
+                    dot: "#8b5cf6",
+                    re: /^kimi/i,
+                },
+                {
+                    key: "mistral",
+                    label: "Mistral",
+                    cls: "pv-mistral",
+                    dot: "#a855f7",
+                    re: /stral/i,
+                },
+                {
+                    key: "xai",
+                    label: "xAI",
+                    cls: "pv-xai",
+                    dot: "#94a3b8",
+                    re: /^grok/i,
+                },
+                {
+                    key: "meta",
+                    label: "Meta",
+                    cls: "pv-meta",
+                    dot: "#60a5fa",
+                    re: /^llama|^meta-llama|^muse|^avocado/i,
+                },
+                {
+                    key: "zhipu",
+                    label: "Z.ai",
+                    cls: "pv-zhipu",
+                    dot: "#eab308",
+                    re: /^glm|^chatglm/i,
+                },
+                {
+                    key: "alibaba",
+                    label: "Alibaba",
+                    cls: "pv-alibaba",
+                    dot: "#f43f5e",
+                    re: /^qwen/i,
+                },
+                {
+                    key: "deepseek",
+                    label: "DeepSeek",
+                    cls: "pv-deepseek",
+                    dot: "#06b6d4",
+                    re: /^deepseek/i,
+                },
+                {
+                    key: "cohere",
+                    label: "Cohere",
+                    cls: "pv-cohere",
+                    dot: "#f59e0b",
+                    re: /^command|^cohere/i,
+                },
+                {
+                    key: "nvidia",
+                    label: "NVIDIA",
+                    cls: "pv-nvidia",
+                    dot: "#22c55e",
+                    re: /^nemotron|^nvidia/i,
+                },
+                {
+                    key: "01ai",
+                    label: "01.AI",
+                    cls: "pv-01ai",
+                    dot: "#ec4899",
+                    re: /^yi-/i,
+                },
+                {
+                    key: "perplexity",
+                    label: "Perplexity",
+                    cls: "pv-perplexity",
+                    dot: "#38bdf8",
+                    re: /^pplx|^sonar/i,
+                },
+                {
+                    key: "openai",
+                    label: "OpenAI",
+                    cls: "pv-openai",
+                    dot: "#10b981",
+                    re: /^(gpt|o\d|chatgpt|dall-e|whisper|tts|text-embedding|babbage|davinci)/i,
+                },
+            ];
 
-  <div class="disclaimer">
-    <div class="disclaimer-row">
-      <span class="disclaimer-label">⚠️ Important</span>
-      <span>This is an independent, unofficial project. It is <strong>not affiliated with, endorsed by, or connected to Mammouth AI</strong> in any way.</span>
-    </div>
-    <div class="disclaimer-row">
-      <span class="disclaimer-label">📡 Data source</span>
-      <span>All data is fetched live from the public API at <a href="https://api.mammouth.ai/public/models" target="_blank" rel="noopener">api.mammouth.ai/public/models</a> and presented for informational purposes only. No liability is accepted for the accuracy, completeness, or timeliness of the information shown. Always verify pricing and model details directly with <a href="https://mammouth.ai" target="_blank" rel="noopener">Mammouth AI</a> before making any decisions.</span>
-    </div>
-    <div class="disclaimer-row">
-      <span class="disclaimer-label">🖼️ Logos</span>
-      <span>The Mammouth AI logos are used with kind permission from Mammouth AI.</span>
-    </div>
-    <div class="disclaimer-row">
-      <span class="disclaimer-label">💻 Source code</span>
-      <span><a href="https://codeberg.org/nichu42/mammouth-model-explorer" target="_blank" rel="noopener">Available on Codeberg</a> under the AGPL-3.0 license.</span>
-    </div>
-  </div>
+            function detectProvider(id) {
+                for (const p of PROVIDER_RULES) {
+                    if (p.re.test(id)) return p;
+                }
+                const seg = id.split(/[-_.]/)[0];
+                return {
+                    key: "unknown",
+                    label: seg.charAt(0).toUpperCase() + seg.slice(1),
+                    cls: "pv-unknown",
+                    dot: "#94a3b8",
+                };
+            }
 
-</div>
-<script>
-const PROVIDER_RULES = [
-  { key:'anthropic',  label:'Anthropic',   cls:'pv-anthropic',  dot:'#f97316', re:/^claude|^mythos/i },
-  { key:'google',     label:'Google',      cls:'pv-google',     dot:'#3b82f6', re:/^gemini|^palm|^bison|^gecko/i },
-  { key:'moonshot',   label:'Moonshot AI', cls:'pv-moonshot',   dot:'#8b5cf6', re:/^kimi/i },
-  { key:'mistral',    label:'Mistral',     cls:'pv-mistral',    dot:'#a855f7', re:/stral/i },
-  { key:'xai',        label:'xAI',         cls:'pv-xai',        dot:'#94a3b8', re:/^grok/i },
-  { key:'meta',       label:'Meta',        cls:'pv-meta',       dot:'#60a5fa', re:/^llama|^meta-llama|^muse|^avocado/i },
-  { key:'zhipu',      label:'Z.ai',        cls:'pv-zhipu',      dot:'#eab308', re:/^glm|^chatglm/i },
-  { key:'alibaba',    label:'Alibaba',     cls:'pv-alibaba',    dot:'#f43f5e', re:/^qwen/i },
-  { key:'deepseek',   label:'DeepSeek',    cls:'pv-deepseek',   dot:'#06b6d4', re:/^deepseek/i },
-  { key:'cohere',     label:'Cohere',      cls:'pv-cohere',     dot:'#f59e0b', re:/^command|^cohere/i },
-  { key:'nvidia',     label:'NVIDIA',      cls:'pv-nvidia',     dot:'#22c55e', re:/^nemotron|^nvidia/i },
-  { key:'01ai',       label:'01.AI',       cls:'pv-01ai',       dot:'#ec4899', re:/^yi-/i },
-  { key:'perplexity', label:'Perplexity',  cls:'pv-perplexity', dot:'#38bdf8', re:/^pplx|^sonar/i },
-  { key:'openai',     label:'OpenAI',      cls:'pv-openai',     dot:'#10b981',
-    re:/^(gpt|o\d|chatgpt|dall-e|whisper|tts|text-embedding|babbage|davinci)/i },
-];
+            /* ── Theme ──────────────────────────────────────────────────────── */
+            const THEMES = ["auto", "light", "dark"];
+            const T_ICON = {
+                auto: '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>',
+                light: '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>',
+                dark: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
+            };
+            let currentTheme = localStorage.getItem("mammouth-theme") || "auto";
+            function applyTheme(t) {
+                currentTheme = t;
+                document.documentElement.setAttribute("data-theme", t);
+                localStorage.setItem("mammouth-theme", t);
+                document.getElementById("themeIcon").innerHTML = T_ICON[t];
+                document.getElementById("themeLabel").textContent =
+                    t.charAt(0).toUpperCase() + t.slice(1);
+            }
+            applyTheme(currentTheme);
+            document
+                .getElementById("themeToggle")
+                .addEventListener("click", () => {
+                    applyTheme(
+                        THEMES[
+                            (THEMES.indexOf(currentTheme) + 1) % THEMES.length
+                        ],
+                    );
+                });
 
-function detectProvider(id) {
-  for (const p of PROVIDER_RULES) {
-    if (p.re.test(id)) return p;
-  }
-  const seg = id.split(/[-_.]/)[0];
-  return { key:'unknown', label: seg.charAt(0).toUpperCase() + seg.slice(1), cls:'pv-unknown', dot:'#94a3b8' };
-}
-
-/* ── Theme ──────────────────────────────────────────────────────── */
-const THEMES = ['auto','light','dark'];
-const T_ICON = {
-  auto:  '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>',
-  light: '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>',
-  dark:  '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
-};
-let currentTheme = localStorage.getItem('mammouth-theme') || 'auto';
-function applyTheme(t) {
-  currentTheme = t;
-  document.documentElement.setAttribute('data-theme', t);
-  localStorage.setItem('mammouth-theme', t);
-  document.getElementById('themeIcon').innerHTML = T_ICON[t];
-  document.getElementById('themeLabel').textContent = t.charAt(0).toUpperCase() + t.slice(1);
-}
-applyTheme(currentTheme);
-document.getElementById('themeToggle').addEventListener('click', () => {
-  applyTheme(THEMES[(THEMES.indexOf(currentTheme) + 1) % THEMES.length]);
-});
-
-/* ── Formatting ─────────────────────────────────────────────────────
+            /* ── Formatting ─────────────────────────────────────────────────────
    fmtCostPerM: converts raw per-token cost → $ per million tokens,
    then formats with the minimum digits needed — no trailing zeros,
    but always enough precision to show a non-zero value.
@@ -450,83 +1290,104 @@ document.getElementById('themeToggle').addEventListener('click', () => {
      • perM < 0.01           → use toPrecision(2) to always show 2 sig figs
                                e.g. 0.00123 → "$0.0012"
 ─────────────────────────────────────────────────────────────────── */
-function fmtCostPerM(perToken) {
-  if (perToken == null) return null;
-  if (perToken === 0)   return '$0';
+            function fmtCostPerM(perToken) {
+                if (perToken == null) return null;
+                if (perToken === 0) return "$0";
 
-  const perM = perToken * 1_000_000;
+                const perM = perToken * 1_000_000;
 
-  // Find the minimum decimal places needed to represent the value
-  // without losing precision, but always at least 2.
-  // Strategy: try increasing dp until round-tripping matches.
-  let dp = 2;
-  while (dp < 10) {
-    if (parseFloat(perM.toFixed(dp)) === parseFloat(perM.toPrecision(10))) break;
-    dp++;
-  }
+                // Find the minimum decimal places needed to represent the value
+                // without losing precision, but always at least 2.
+                // Strategy: try increasing dp until round-tripping matches.
+                let dp = 2;
+                while (dp < 10) {
+                    if (
+                        parseFloat(perM.toFixed(dp)) ===
+                        parseFloat(perM.toPrecision(10))
+                    )
+                        break;
+                    dp++;
+                }
 
-  return '$' + perM.toFixed(dp);
-}
+                return "$" + perM.toFixed(dp);
+            }
 
-function fmtTokens(n) {
-  if (n == null) return null;
-  if (n >= 1_000_000) return (n / 1_000_000 % 1 === 0 ? n/1_000_000 : (n/1_000_000).toFixed(1)) + 'M';
-  if (n >= 1_000)     return Math.round(n / 1_000) + 'K';
-  return String(n);
-}
+            function fmtTokens(n) {
+                if (n == null) return null;
+                if (n >= 1_000_000)
+                    return (
+                        ((n / 1_000_000) % 1 === 0
+                            ? n / 1_000_000
+                            : (n / 1_000_000).toFixed(1)) + "M"
+                    );
+                if (n >= 1_000) return Math.round(n / 1_000) + "K";
+                return String(n);
+            }
 
-function highlight(text, term) {
-  if (!term) return text;
-  const esc = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return text.replace(new RegExp(`(${esc})`, 'gi'), '<mark>$1</mark>');
-}
+            function highlight(text, term) {
+                if (!term) return text;
+                const esc = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+                return text.replace(
+                    new RegExp(`(${esc})`, "gi"),
+                    "<mark>$1</mark>",
+                );
+            }
 
-/* ── State ──────────────────────────────────────────────────────── */
-const API_URL = 'https://api.mammouth.ai/public/models';
-let allModels      = [];
-let sortCol        = 'id';
-let sortAsc        = true;
-let searchTerm     = '';
-let providerFilter = '';
+            /* ── State ──────────────────────────────────────────────────────── */
+            const API_URL = "https://api.mammouth.ai/public/models";
+            let allModels = [];
+            let sortCol = "id";
+            let sortAsc = true;
+            let searchTerm = "";
+            let providerFilter = "";
 
-const COLS = [
-  { key:'id',          label:'Model ID',          numeric:false },
-  { key:'provider',    label:'Provider',           numeric:false },
-  { key:'max_input',   label:'Max Input',          numeric:true  },
-  { key:'max_output',  label:'Max Output',         numeric:true  },
-  { key:'input_cost',  label:'Input / 1M tokens',  numeric:true  },
-  { key:'output_cost', label:'Output / 1M tokens', numeric:true  },
-];
+            const COLS = [
+                { key: "id", label: "Model ID", numeric: false },
+                { key: "provider", label: "Provider", numeric: false },
+                { key: "max_input", label: "Max Input", numeric: true },
+                { key: "max_output", label: "Max Output", numeric: true },
+                {
+                    key: "input_cost",
+                    label: "Input / 1M tokens",
+                    numeric: true,
+                },
+                {
+                    key: "output_cost",
+                    label: "Output / 1M tokens",
+                    numeric: true,
+                },
+            ];
 
-/* ── Fetch ──────────────────────────────────────────────────────── */
-async function fetchModels() {
-  document.getElementById('main').innerHTML = `
+            /* ── Fetch ──────────────────────────────────────────────────────── */
+            async function fetchModels() {
+                document.getElementById("main").innerHTML = `
     <div class="spinner">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
       </svg>Fetching models…
     </div>`;
-  document.getElementById('summary').innerHTML = '';
+                document.getElementById("summary").innerHTML = "";
 
-  try {
-    const res = await fetch(API_URL);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const json = await res.json();
+                try {
+                    const res = await fetch(API_URL);
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    const json = await res.json();
 
-    allModels = (json.data || []).map(m => ({
-      id:          m.id,
-      provider:    detectProvider(m.id),
-      max_input:   m.model_info?.max_input_tokens  ?? null,
-      max_output:  m.model_info?.max_output_tokens ?? null,
-      input_cost:  m.model_info?.input_cost_per_token  ?? null,
-      output_cost: m.model_info?.output_cost_per_token ?? null,
-    }));
+                    allModels = (json.data || []).map((m) => ({
+                        id: m.id,
+                        provider: detectProvider(m.id),
+                        max_input: m.model_info?.max_input_tokens ?? null,
+                        max_output: m.model_info?.max_output_tokens ?? null,
+                        input_cost: m.model_info?.input_cost_per_token ?? null,
+                        output_cost:
+                            m.model_info?.output_cost_per_token ?? null,
+                    }));
 
-    buildProviderFilter();
-    buildSummary();
-    render();
-  } catch(err) {
-    document.getElementById('main').innerHTML = `
+                    buildProviderFilter();
+                    buildSummary();
+                    render();
+                } catch (err) {
+                    document.getElementById("main").innerHTML = `
       <div class="error-box">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
@@ -535,144 +1396,197 @@ async function fetchModels() {
         This may be a CORS restriction — the API may not permit browser requests from this origin.<br>
         <small style="opacity:.7">Error: ${err.message}</small></div>
       </div>`;
-  }
-}
+                }
+            }
 
-/* ── Provider dropdown ──────────────────────────────────────────── */
-function buildProviderFilter() {
-  const seen = new Map();
-  allModels.forEach(m => { if (!seen.has(m.provider.key)) seen.set(m.provider.key, m.provider.label); });
-  const sel = document.getElementById('providerFilter');
-  sel.innerHTML = '<option value="">All providers</option>';
-  [...seen.entries()].sort((a,b) => a[1].localeCompare(b[1])).forEach(([key, label]) => {
-    const opt = document.createElement('option');
-    opt.value = key; opt.textContent = label;
-    sel.appendChild(opt);
-  });
-}
+            /* ── Provider dropdown ──────────────────────────────────────────── */
+            function buildProviderFilter() {
+                const seen = new Map();
+                allModels.forEach((m) => {
+                    if (!seen.has(m.provider.key))
+                        seen.set(m.provider.key, m.provider.label);
+                });
+                const sel = document.getElementById("providerFilter");
+                sel.innerHTML = '<option value="">All providers</option>';
+                [...seen.entries()]
+                    .sort((a, b) => a[1].localeCompare(b[1]))
+                    .forEach(([key, label]) => {
+                        const opt = document.createElement("option");
+                        opt.value = key;
+                        opt.textContent = label;
+                        sel.appendChild(opt);
+                    });
+            }
 
-/* ── Summary cards ──────────────────────────────────────────────── */
-function buildSummary() {
-  const total    = allModels.length;
-  const byInput  = allModels.filter(m => m.input_cost  != null).sort((a,b) => a.input_cost  - b.input_cost);
-  const byOutput = allModels.filter(m => m.output_cost != null).sort((a,b) => a.output_cost - b.output_cost);
-  const byCtx    = allModels.filter(m => m.max_input   != null).sort((a,b) => b.max_input   - a.max_input);
+            /* ── Summary cards ──────────────────────────────────────────────── */
+            function buildSummary() {
+                const embedModels = new Set([
+                    "text-embedding-3-large",
+                    "text-embedding-3-small",
+                ]);
+                const summaryModels = allModels.filter(
+                    (m) => !embedModels.has(m.id),
+                );
+                const total = allModels.length;
+                const byInput = summaryModels
+                    .filter((m) => m.input_cost != null)
+                    .sort((a, b) => a.input_cost - b.input_cost);
+                const byOutput = summaryModels
+                    .filter((m) => m.output_cost != null)
+                    .sort((a, b) => a.output_cost - b.output_cost);
+                const byCtx = summaryModels
+                    .filter((m) => m.max_input != null)
+                    .sort((a, b) => b.max_input - a.max_input);
 
-  const cheapIn  = byInput[0]  || null;
-  const cheapOut = byOutput[0] || null;
-  const bigCtx   = byCtx[0]   || null;
+                const cheapIn = byInput[0] || null;
+                const cheapOut = byOutput[0] || null;
+                const bigCtx = byCtx[0] || null;
 
-  const tiedIn  = cheapIn  ? byInput.filter(m  => m.input_cost  === cheapIn.input_cost).sort((a,b) => a.id.localeCompare(b.id))   : [];
-  const tiedOut = cheapOut ? byOutput.filter(m => m.output_cost === cheapOut.output_cost).sort((a,b) => a.id.localeCompare(b.id)) : [];
-  const tiedCtx = bigCtx   ? byCtx.filter(m   => m.max_input   === bigCtx.max_input).sort((a,b) => a.id.localeCompare(b.id))     : [];
+                const tiedIn = cheapIn
+                    ? byInput
+                          .filter((m) => m.input_cost === cheapIn.input_cost)
+                          .sort((a, b) => a.id.localeCompare(b.id))
+                    : [];
+                const tiedOut = cheapOut
+                    ? byOutput
+                          .filter((m) => m.output_cost === cheapOut.output_cost)
+                          .sort((a, b) => a.id.localeCompare(b.id))
+                    : [];
+                const tiedCtx = bigCtx
+                    ? byCtx
+                          .filter((m) => m.max_input === bigCtx.max_input)
+                          .sort((a, b) => a.id.localeCompare(b.id))
+                    : [];
 
-  const modelList = arr => arr.map(m => `<code>${m.id}</code>`).join(', ');
+                const modelList = (arr) =>
+                    arr.map((m) => `<code>${m.id}</code>`).join(", ");
 
-  document.getElementById('summary').innerHTML = `
+                document.getElementById("summary").innerHTML = `
     <div class="card">
       <div class="card-label">Total models</div>
       <div class="card-value">${total}</div>
-      <div class="card-sub">${[...new Set(allModels.map(m => m.provider.label))].sort().join(' · ')}</div>
+      <div class="card-sub">${[...new Set(allModels.map((m) => m.provider.label))].sort().join(" · ")}</div>
     </div>
     <div class="card">
       <div class="card-label">Cheapest input</div>
-      <div class="card-value">${cheapIn ? fmtCostPerM(cheapIn.input_cost) + ' / 1M' : '—'}</div>
+      <div class="card-value">${cheapIn ? fmtCostPerM(cheapIn.input_cost) + " / 1M" : "—"}</div>
       <div class="card-sub">${modelList(tiedIn)}</div>
     </div>
     <div class="card">
       <div class="card-label">Cheapest output</div>
-      <div class="card-value">${cheapOut ? fmtCostPerM(cheapOut.output_cost) + ' / 1M' : '—'}</div>
+      <div class="card-value">${cheapOut ? fmtCostPerM(cheapOut.output_cost) + " / 1M" : "—"}</div>
       <div class="card-sub">${modelList(tiedOut)}</div>
     </div>
     <div class="card">
       <div class="card-label">Largest context</div>
-      <div class="card-value">${bigCtx ? fmtTokens(bigCtx.max_input) + ' tokens' : '—'}</div>
+      <div class="card-value">${bigCtx ? fmtTokens(bigCtx.max_input) + " tokens" : "—"}</div>
       <div class="card-sub">${modelList(tiedCtx)}</div>
     </div>`;
-}
+            }
 
-/* ── Filter / sort ──────────────────────────────────────────────── */
-function getFiltered() {
-  const term = searchTerm.trim().toLowerCase();
-  return allModels.filter(m => {
-    const matchSearch = !term ||
-      m.id.toLowerCase().includes(term) ||
-      m.provider.label.toLowerCase().includes(term);
-    const matchProv = !providerFilter || m.provider.key === providerFilter;
-    return matchSearch && matchProv;
-  });
-}
+            /* ── Filter / sort ──────────────────────────────────────────────── */
+            function getFiltered() {
+                const term = searchTerm.trim().toLowerCase();
+                return allModels.filter((m) => {
+                    const matchSearch =
+                        !term ||
+                        m.id.toLowerCase().includes(term) ||
+                        m.provider.label.toLowerCase().includes(term);
+                    const matchProv =
+                        !providerFilter || m.provider.key === providerFilter;
+                    return matchSearch && matchProv;
+                });
+            }
 
-function getSorted(list) {
-  return [...list].sort((a, b) => {
-    let va = a[sortCol], vb = b[sortCol];
-    if (sortCol === 'provider') { va = a.provider.label; vb = b.provider.label; }
-    if (va == null && vb == null) return 0;
-    if (va == null) return  1;
-    if (vb == null) return -1;
-    if (typeof va === 'string') return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
-    return sortAsc ? va - vb : vb - va;
-  });
-}
+            function getSorted(list) {
+                return [...list].sort((a, b) => {
+                    let va = a[sortCol],
+                        vb = b[sortCol];
+                    if (sortCol === "provider") {
+                        va = a.provider.label;
+                        vb = b.provider.label;
+                    }
+                    if (va == null && vb == null) return 0;
+                    if (va == null) return 1;
+                    if (vb == null) return -1;
+                    if (typeof va === "string")
+                        return sortAsc
+                            ? va.localeCompare(vb)
+                            : vb.localeCompare(va);
+                    return sortAsc ? va - vb : vb - va;
+                });
+            }
 
-/* ── Copy ───────────────────────────────────────────────────────── */
-function copyId(el, id) {
-  navigator.clipboard.writeText(id).then(() => {
-    el.classList.add('copied');
-    el.title = 'Copied!';
-    setTimeout(() => { el.classList.remove('copied'); el.title = 'Click to copy'; }, 1800);
-  });
-}
+            /* ── Copy ───────────────────────────────────────────────────────── */
+            function copyId(el, id) {
+                navigator.clipboard.writeText(id).then(() => {
+                    el.classList.add("copied");
+                    el.title = "Copied!";
+                    setTimeout(() => {
+                        el.classList.remove("copied");
+                        el.title = "Click to copy";
+                    }, 1800);
+                });
+            }
 
-/* ── Badge filter ───────────────────────────────────────────────── */
-function filterByProvider(key) {
-  const sel = document.getElementById('providerFilter');
-  if (providerFilter === key) { providerFilter = ''; sel.value = ''; }
-  else                        { providerFilter = key; sel.value = key; }
-  render();
-}
+            /* ── Badge filter ───────────────────────────────────────────────── */
+            function filterByProvider(key) {
+                const sel = document.getElementById("providerFilter");
+                if (providerFilter === key) {
+                    providerFilter = "";
+                    sel.value = "";
+                } else {
+                    providerFilter = key;
+                    sel.value = key;
+                }
+                render();
+            }
 
-/* ── Render ─────────────────────────────────────────────────────── */
-const COPY_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+            /* ── Render ─────────────────────────────────────────────────────── */
+            const COPY_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
 
-function render() {
-  const filtered = getSorted(getFiltered());
-  const term     = searchTerm.trim();
+            function render() {
+                const filtered = getSorted(getFiltered());
+                const term = searchTerm.trim();
 
-  document.getElementById('resultCount').innerHTML =
-    `<strong>${filtered.length}</strong> of <strong>${allModels.length}</strong> models`;
+                document.getElementById("resultCount").innerHTML =
+                    `<strong>${filtered.length}</strong> of <strong>${allModels.length}</strong> models`;
 
-  const ths = COLS.map(c => {
-    const active = c.key === sortCol;
-    return `<th class="${active ? 'sorted' : ''}" data-col="${c.key}">${c.label}<span class="sort-arr">${active ? (sortAsc ? '▲' : '▼') : '▲'}</span></th>`;
-  }).join('');
+                const ths = COLS.map((c) => {
+                    const active = c.key === sortCol;
+                    return `<th class="${active ? "sorted" : ""}" data-col="${c.key}">${c.label}<span class="sort-arr">${active ? (sortAsc ? "▲" : "▼") : "▲"}</span></th>`;
+                }).join("");
 
-  const cell = (val, fmt) => val != null ? fmt(val) : '<span class="na">n/a</span>';
+                const cell = (val, fmt) =>
+                    val != null ? fmt(val) : '<span class="na">n/a</span>';
 
-  const trows = filtered.length
-    ? filtered.map(m => {
-        const pv = m.provider;
-        return `<tr>
-          <td><span class="model-id" title="Click to copy" onclick="copyId(this,'${m.id.replace(/'/g,"\\'")}')">
+                const trows = filtered.length
+                    ? filtered
+                          .map((m) => {
+                              const pv = m.provider;
+                              return `<tr>
+          <td><span class="model-id" title="Click to copy" onclick="copyId(this,'${m.id.replace(/'/g, "\\'")}')">
             ${COPY_ICON}${highlight(m.id, term)}</span></td>
-          <td><span class="provider-badge ${pv.cls}${providerFilter===pv.key?' active':''}"
+          <td><span class="provider-badge ${pv.cls}${providerFilter === pv.key ? " active" : ""}"
                 title="Filter by ${pv.label}" onclick="filterByProvider('${pv.key}')">
             <span class="dot" style="background:${pv.dot}"></span>${highlight(pv.label, term)}</span></td>
-          <td class="num">${cell(m.max_input,   fmtTokens)}</td>
-          <td class="num">${cell(m.max_output,  fmtTokens)}</td>
-          <td class="num">${cell(m.input_cost,  fmtCostPerM)}</td>
+          <td class="num">${cell(m.max_input, fmtTokens)}</td>
+          <td class="num">${cell(m.max_output, fmtTokens)}</td>
+          <td class="num">${cell(m.input_cost, fmtCostPerM)}</td>
           <td class="num">${cell(m.output_cost, fmtCostPerM)}</td>
         </tr>`;
-      }).join('')
-    : `<tr><td colspan="6" style="text-align:center;padding:2.5rem;color:var(--text-dim)">No models match your filters.</td></tr>`;
+                          })
+                          .join("")
+                    : `<tr><td colspan="6" style="text-align:center;padding:2.5rem;color:var(--text-dim)">No models match your filters.</td></tr>`;
 
-  const mcards = filtered.map(m => {
-    const pv = m.provider;
-    return `<div class="model-card">
+                const mcards = filtered
+                    .map((m) => {
+                        const pv = m.provider;
+                        return `<div class="model-card">
       <div class="model-card-header">
-        <span class="model-id" title="Click to copy" onclick="copyId(this,'${m.id.replace(/'/g,"\\'")}')">
+        <span class="model-id" title="Click to copy" onclick="copyId(this,'${m.id.replace(/'/g, "\\'")}')">
           ${COPY_ICON}${highlight(m.id, term)}</span>
-        <span class="provider-badge ${pv.cls}${providerFilter===pv.key?' active':''}"
+        <span class="provider-badge ${pv.cls}${providerFilter === pv.key ? " active" : ""}"
               onclick="filterByProvider('${pv.key}')">
           <span class="dot" style="background:${pv.dot}"></span>${pv.label}</span>
       </div>
@@ -683,62 +1597,81 @@ function render() {
         <div class="model-card-field"><div class="field-label">Output / 1M</div><div class="field-val">${cell(m.output_cost, fmtCostPerM)}</div></div>
       </div>
     </div>`;
-  }).join('');
+                    })
+                    .join("");
 
-  document.getElementById('main').innerHTML = `
+                document.getElementById("main").innerHTML = `
     <div class="table-wrap">
       <table><thead><tr>${ths}</tr></thead><tbody>${trows}</tbody></table>
     </div>
     <div class="cards-view">${mcards || '<p style="color:var(--text-dim);text-align:center;padding:2rem">No models match your filters.</p>'}</div>`;
 
-  document.querySelectorAll('thead th').forEach(th => {
-    th.addEventListener('click', () => {
-      const col = th.dataset.col;
-      sortCol === col ? (sortAsc = !sortAsc) : (sortCol = col, sortAsc = true);
-      syncSortUI();
-      render();
-    });
-  });
-}
+                document.querySelectorAll("thead th").forEach((th) => {
+                    th.addEventListener("click", () => {
+                        const col = th.dataset.col;
+                        sortCol === col
+                            ? (sortAsc = !sortAsc)
+                            : ((sortCol = col), (sortAsc = true));
+                        syncSortUI();
+                        render();
+                    });
+                });
+            }
 
-/* ── Events ─────────────────────────────────────────────────────── */
-document.getElementById('searchInput').addEventListener('input', e => {
-  searchTerm = e.target.value;
-  document.getElementById('clearSearch').style.display = searchTerm ? 'block' : 'none';
-  render();
-});
-document.getElementById('clearSearch').addEventListener('click', () => {
-  document.getElementById('searchInput').value = '';
-  searchTerm = '';
-  document.getElementById('clearSearch').style.display = 'none';
-  render();
-});
-document.getElementById('providerFilter').addEventListener('change', e => {
-  providerFilter = e.target.value;
-  render();
-});
-document.getElementById('sortColSelect').addEventListener('change', e => {
-  sortCol = e.target.value;
-  sortAsc = true;
-  syncSortUI();
-  render();
-});
-document.getElementById('sortDirBtn').addEventListener('click', () => {
-  sortAsc = !sortAsc;
-  syncSortUI();
-  render();
-});
-function syncSortUI() {
-  document.getElementById('sortColSelect').value = sortCol;
-  document.getElementById('sortDirLabel').textContent = sortAsc ? 'Asc' : 'Desc';
-  document.getElementById('sortDirIcon').innerHTML = sortAsc
-    ? '<line x1="12" y1="19" x2="12" y2="5"/><polyline points="19 12 12 5 5 12"/>'
-    : '<line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>';
-}
-syncSortUI();
-document.getElementById('refreshBtn').addEventListener('click', fetchModels);
+            /* ── Events ─────────────────────────────────────────────────────── */
+            document
+                .getElementById("searchInput")
+                .addEventListener("input", (e) => {
+                    searchTerm = e.target.value;
+                    document.getElementById("clearSearch").style.display =
+                        searchTerm ? "block" : "none";
+                    render();
+                });
+            document
+                .getElementById("clearSearch")
+                .addEventListener("click", () => {
+                    document.getElementById("searchInput").value = "";
+                    searchTerm = "";
+                    document.getElementById("clearSearch").style.display =
+                        "none";
+                    render();
+                });
+            document
+                .getElementById("providerFilter")
+                .addEventListener("change", (e) => {
+                    providerFilter = e.target.value;
+                    render();
+                });
+            document
+                .getElementById("sortColSelect")
+                .addEventListener("change", (e) => {
+                    sortCol = e.target.value;
+                    sortAsc = true;
+                    syncSortUI();
+                    render();
+                });
+            document
+                .getElementById("sortDirBtn")
+                .addEventListener("click", () => {
+                    sortAsc = !sortAsc;
+                    syncSortUI();
+                    render();
+                });
+            function syncSortUI() {
+                document.getElementById("sortColSelect").value = sortCol;
+                document.getElementById("sortDirLabel").textContent = sortAsc
+                    ? "Asc"
+                    : "Desc";
+                document.getElementById("sortDirIcon").innerHTML = sortAsc
+                    ? '<line x1="12" y1="19" x2="12" y2="5"/><polyline points="19 12 12 5 5 12"/>'
+                    : '<line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>';
+            }
+            syncSortUI();
+            document
+                .getElementById("refreshBtn")
+                .addEventListener("click", fetchModels);
 
-fetchModels();
-</script>
-</body>
+            fetchModels();
+        </script>
+    </body>
 </html>
