@@ -3,7 +3,7 @@
 An unofficial, independent tool for browsing the AI models available on
 [Mammouth AI](https://mammouth.ai), with live pricing and context window data.
 
-👉 **[Open the live app](https://nichu42.codeberg.page/mammouth-model-explorer/)**
+👉 **[Open the live app](https://nichu42.github.io/mammouth-model-explorer/)**
 
 ---
 
