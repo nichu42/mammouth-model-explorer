@@ -5,6 +5,8 @@ An unofficial, independent tool for browsing the AI models available on
 
 👉 **[Open the live app](https://nichu42.github.io/mammouth-model-explorer/)**
 
+🇪🇺 Compare Mammoth AI with other European services: **[EuroInference](https://github.com/nichu42/euroinference)**
+
 ---
 
 ## Features
