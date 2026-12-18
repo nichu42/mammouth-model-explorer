@@ -845,6 +845,11 @@
                 width: 22px;
                 height: 22px;
             }
+            @media (prefers-reduced-motion: reduce) {
+                .spinner svg {
+                    animation: none;
+                }
+            }
 
             .disclaimer {
                 margin-top: 2.5rem;
@@ -1083,7 +1088,8 @@
                 <div class="disclaimer-row">
                     <span class="disclaimer-label">⚠️ Important</span>
                     <span
-                        >This is an independent, unofficial project. It is
+                        >This is a private, independent, unofficial, best-effort community
+                        project. It is
                         <strong
                             >not affiliated with, endorsed by, or connected to
                             Mammouth AI</strong
@@ -1101,9 +1107,10 @@
                             rel="noopener"
                             >api.mammouth.ai/public/models</a
                         >
-                        and presented for informational purposes only. No
-                        liability is accepted for the accuracy, completeness, or
-                        timeliness of the information shown. Always verify
+                        and presented for informational purposes only,
+                        provided "as is" without warranty for the accuracy,
+                        completeness, or timeliness of the information shown
+                        beyond mandatory statutory limits. Always verify
                         pricing and model details directly with
                         <a
                             href="https://mammouth.ai"

@@ -20,14 +20,15 @@ An unofficial, independent tool for browsing the AI models available on
 
 ## Disclaimer
 
-**Important** — This is an independent, unofficial project. It is not affiliated with,
-endorsed by, or connected to Mammouth AI in any way.
+**Important** — This is a private, independent, unofficial, best-effort community
+project. It is not affiliated with, endorsed by, or connected to Mammouth AI
+in any way.
 
 **Data source** — All data is fetched live from the public API at
-`api.mammouth.ai/public/models` and presented for informational purposes only.
-No liability is accepted for the accuracy, completeness, or timeliness of the
-information shown. Always verify pricing and model details directly with
-[Mammouth AI](https://mammouth.ai) before making any decisions.
+`api.mammouth.ai/public/models` and presented for informational purposes only,
+provided "as is" without warranty for accuracy, completeness, or timeliness
+beyond mandatory statutory limits. Always verify pricing and model details
+directly with [Mammouth AI](https://mammouth.ai) before making any decisions.
 
 **Logos** — The Mammouth AI logos are used with kind permission from Mammouth AI.
 
